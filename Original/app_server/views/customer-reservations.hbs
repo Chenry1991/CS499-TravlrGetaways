@@ -1,0 +1,169 @@
+{{!-- Customer reservations --}}
+
+<section class="trip-details-page reservations-page">
+
+  <div class="trip-details-header">
+    <h1>My Reservations</h1>
+    <p>View your upcoming trips and booking information.</p>
+  </div>
+
+  <div class="trip-details-container reservations-container">
+
+    <div class="trip-details-information reservations-information">
+
+      <h2>Your Booked Trips</h2>
+
+      <p id="reservations-message" role="status">
+        Loading reservations...
+      </p>
+
+      <div id="reservations-list"></div>
+
+      <div class="reservations-actions">
+        <a href="/travel" class="home-button">
+          Explore Travel Packages
+        </a>
+
+        <button type="button" id="customer-logout" class="home-button">
+          Sign Out
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+<script>
+
+  // Retrieves reservations.
+  async function loadReservations() {
+    const token = sessionStorage.getItem('customerToken');
+    const message = document.getElementById('reservations-message');
+    const list = document.getElementById('reservations-list');
+
+    if (!token) {
+      window.location.assign(
+        '/customer/login?redirect=' + encodeURIComponent('/reservations')
+      );
+      return;
+    }
+
+    try {
+      const response = await fetch('/api/reservations', {
+        headers: {
+          'Authorization': 'Bearer ' + token,
+          'Accept': 'application/json'
+        }
+      });
+
+      if (response.status === 401) {
+        sessionStorage.removeItem('customerToken');
+        window.location.assign(
+          '/customer/login?redirect=' + encodeURIComponent('/reservations')
+        );
+        return;
+      }
+
+      if (!response.ok) {
+        throw new Error('Unable to retrieve reservations.');
+      }
+
+      const reservations = await response.json();
+
+      if (!Array.isArray(reservations)) {
+        throw new Error('Unexpected reservation data.');
+      }
+
+      if (reservations.length === 0) {
+        message.textContent = 'You have no reservations yet.';
+        return;
+      }
+
+      message.textContent = '';
+      list.replaceChildren();
+
+      // Displays each reservation.
+      reservations.forEach(function(reservation) {
+        const trip = reservation.trip || {};
+        const card = document.createElement('article');
+        card.className = 'reservation-card';
+
+        const heading = document.createElement('h3');
+        heading.textContent = trip.name || 'Travel Package';
+        card.appendChild(heading);
+
+        const details = [
+          ['Trip Code', trip.code || 'Unavailable'],
+          ['Resort', trip.resort || 'Unavailable']
+        ];
+
+        if (trip.start) {
+          const date = new Date(trip.start);
+
+          if (!Number.isNaN(date.getTime())) {
+            details.push([
+              'Departure Date',
+              date.toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                timeZone: 'UTC'
+              })
+            ]);
+          }
+        }
+
+        details.push(
+          ['Travelers', reservation.travelers],
+          [
+            'Total Price',
+            Number.isFinite(Number(reservation.totalPrice))
+              ? Number(reservation.totalPrice).toLocaleString('en-US', {
+                  style: 'currency',
+                  currency: 'USD'
+                })
+              : 'Unavailable'
+          ],
+          ['Status', reservation.status || 'Unavailable']
+        );
+
+        details.forEach(function(detail) {
+          const paragraph = document.createElement('p');
+          const label = document.createElement('strong');
+
+          label.textContent = detail[0] + ': ';
+          paragraph.appendChild(label);
+          paragraph.appendChild(
+            document.createTextNode(String(detail[1]))
+          );
+
+          card.appendChild(paragraph);
+        });
+
+        if (trip.code) {
+          const link = document.createElement('a');
+          link.href = '/travel/' + encodeURIComponent(trip.code);
+          link.className = 'reservation-details-link';
+          link.textContent = 'View Trip Details';
+          card.appendChild(link);
+        }
+
+        list.appendChild(card);
+      });
+
+    } catch (error) {
+      message.textContent =
+        'Unable to load your reservations. Please try again.';
+    }
+  }
+
+  // Signs the customer out of the current browser session.
+  document.getElementById('customer-logout')
+    .addEventListener('click', function() {
+      sessionStorage.removeItem('customerToken');
+      window.location.assign('/customer/login');
+    });
+
+  loadReservations();
+</script>

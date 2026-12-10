@@ -1,0 +1,165 @@
+/* Styles the edit trip form, action buttons, and responsive layout. */
+
+/* Establishes the component's background and base typography. */
+:host {
+  display: block;
+  min-height: 100%;
+  background-color: #f3f7f8;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Centers the form and limits its width on larger screens.
+   Uses !important to override Bootstrap's container padding. */
+.container {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 35px 40px !important;
+  background-color: #ffffff;
+  border: 1px solid #e8edf0;
+  border-radius: 10px;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* Form heading and field labels. */
+h2 {
+  margin: 0 0 28px;
+  color: #263747;
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 8px;
+  color: #263747;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* Provides consistent styling across form input fields. */
+.form-control {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid #cbd5dc;
+  border-radius: 5px;
+  box-sizing: border-box;
+  color: #263747;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+}
+
+  /* Provides a visible indicator when a form field receives focus. */
+  .form-control:focus {
+    border-color: #008b91;
+    outline: 2px solid rgba(0, 139, 145, 0.18);
+    box-shadow: none;
+  }
+
+/* Allows longer descriptions to be edited without
+   allowing horizontal resizing to disrupt the form layout. */
+textarea.form-control {
+  min-height: 150px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+/* Uses !important to override Bootstrap's spacing utility
+   and maintain consistent spacing between form fields. */
+.mb-3 {
+  margin-bottom: 22px !important;
+}
+
+/* Primary button styling and interaction states. */
+.btn-primary {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 5px;
+  background-color: #008b91;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+  .btn-primary:hover:not(:disabled) {
+    background-color: #006e73;
+  }
+
+  /* Visually distinguishes disabled buttons from available actions. */
+  .btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+/* Adjusts form spacing and heading size on smaller screens. */
+@media (max-width: 600px) {
+  .container {
+    padding: 25px 20px !important;
+    margin: 20px 12px;
+    width: auto;
+  }
+
+  h2 {
+    font-size: 26px;
+  }
+}
+
+/* Edit trip action buttons. */
+
+/* Groups the action buttons and allows them to wrap
+   when horizontal space is limited. */
+.edit-trip-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-top: 28px;
+}
+
+  /* Maintains consistent sizing and typography across action buttons. */
+  .edit-trip-actions .btn {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: bold;
+  }
+
+  /* Primary action button and hover state. */
+  .edit-trip-actions .btn-primary {
+    background-color: #008b91;
+    color: #ffffff;
+  }
+
+    .edit-trip-actions .btn-primary:hover:not(:disabled) {
+      background-color: #006e73;
+    }
+
+  /* Uses a contrasting red color to distinguish destructive
+   actions from standard form actions. */
+  .edit-trip-actions .btn-danger {
+    background-color: #b42318;
+    color: #ffffff;
+  }
+
+    .edit-trip-actions .btn-danger:hover {
+      background-color: #8f1d14;
+    }
+
+  /* Provides a visible focus indicator for keyboard navigation. */
+  .edit-trip-actions .btn:focus-visible {
+    outline: 2px solid #263747;
+    outline-offset: 3px;
+  }
+
+/* Stacks action buttons vertically on smaller screens
+   to maintain usability when horizontal space is limited. */
+@media (max-width: 600px) {
+  .edit-trip-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+    .edit-trip-actions .btn {
+      width: 100%;
+    }
+}

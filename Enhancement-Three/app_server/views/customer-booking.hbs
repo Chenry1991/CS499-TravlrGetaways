@@ -1,0 +1,222 @@
+{{! Displays the customer booking page and handles authenticated reservation requests. }}
+
+<section class="trip-details-page booking-page">
+
+    <div class="trip-details-header">
+        <h1>Book Your Getaway</h1>
+        <p>Review your travel package and confirm your reservation.</p>
+    </div>
+
+    <div class="trip-details-container booking-container">
+
+        <div class="trip-details-information booking-information">
+
+            {{! Displays the selected trip's information. }}
+            <h2>{{trip.name}}</h2>
+
+            <div class="booking-trip-summary">
+                <p>
+                    <strong>Resort:</strong> {{trip.resort}}
+                </p>
+
+                <p>
+                    <strong>Duration:</strong> {{trip.length}}
+                </p>
+
+                <p>
+                    <strong>Departure Date:</strong> {{formatDate trip.start}}
+                </p>
+
+                <p>
+                    <strong>Price Per Person:</strong> {{formatCurrency trip.perPerson}}
+                </p>
+            </div>
+
+            {{! Collects the number of travelers for the reservation. }}
+            <form id="booking-form">
+
+                <div class="booking-form-field">
+                    <label for="travelers">Number of Travelers</label>
+                    <input type="number"
+                           id="travelers"
+                           name="travelers"
+                           min="1"
+                           max="20"
+                           step="1"
+                           value="1"
+                           required>
+                    <small>Enter between 1 and 20 travelers.</small>
+                </div>
+
+                {{! Displays the estimated reservation cost based on the traveler count. }}
+                <div class="booking-total-section">
+                    <span>Estimated Total</span>
+                    <strong id="booking-total"></strong>
+                </div>
+
+                <button type="submit"
+                        class="home-button booking-submit-button"
+                        id="booking-submit">
+                    Confirm Reservation
+                </button>
+
+            </form>
+
+            {{! Displays validation errors and reservation submission messages. }}
+            <p id="booking-message" role="alert"></p>
+
+            {{! Returns the customer to the selected trip's details page. }}
+            <a href="/travel/{{trip.code}}" class="trip-details-back-link">
+                &larr; Back to Trip Details
+            </a>
+
+        </div>
+    </div>
+</section>
+
+<script>
+
+  // Retrieves the selected trip code and price from the server-rendered page.
+  // The JSON helper safely serializes the values for use in JavaScript.
+  const tripCode = {{{json trip.code}}};
+
+  // Converts the displayed trip price into a number after removing
+  // dollar signs and thousands separators.
+  const pricePerPerson = Number(
+    String({{{json trip.perPerson}}}).replace(/[$,]/g, '').trim()
+  );
+
+  // Retrieves the booking form elements used for calculations and submission.
+  const travelersInput = document.getElementById('travelers');
+  const totalDisplay = document.getElementById('booking-total');
+  const bookingForm = document.getElementById('booking-form');
+  const bookingMessage = document.getElementById('booking-message');
+  const bookingButton = document.getElementById('booking-submit');
+
+  // Calculates and displays the estimated reservation price.
+  function updateTotal() {
+    const travelers = Number(travelersInput.value);
+
+    // Validates the traveler count and trip price before calculating the total.
+    if (!Number.isInteger(travelers) ||
+        travelers < 1 ||
+        travelers > 20 ||
+        !Number.isFinite(pricePerPerson) ||
+        pricePerPerson < 0) {
+      totalDisplay.textContent = 'Unavailable';
+      return;
+    }
+
+    // Calculates the total cost and rounds it to two decimal places.
+    const total = Math.round(
+      travelers * pricePerPerson * 100
+    ) / 100;
+
+    // Formats the estimated total as US currency.
+    totalDisplay.textContent = total.toLocaleString('en-US', {
+      style: 'currency',
+      currency: 'USD'
+    });
+  }
+
+  // Recalculates the estimated total whenever the traveler count changes.
+  travelersInput.addEventListener('input', updateTotal);
+
+  // Calculates the initial estimated total when the page loads.
+  updateTotal();
+
+  // Retrieves the customer's authentication token from session storage.
+  // Redirects customers without a token to the login page.
+  const token = sessionStorage.getItem('customerToken');
+
+  if (!token) {
+    const destination = window.location.pathname;
+
+    // Preserves the requested destination so the customer
+    // can return to the booking page after signing in.
+    window.location.assign(
+      '/customer/login?redirect=' + encodeURIComponent(destination)
+    );
+  }
+
+  // Submits the reservation through the existing authenticated API.
+  bookingForm.addEventListener('submit', async function(event) {
+    event.preventDefault();
+
+    const travelers = Number(travelersInput.value);
+
+    // Validates the traveler count before submitting the request.
+    if (!Number.isInteger(travelers) ||
+        travelers < 1 ||
+        travelers > 20) {
+      bookingMessage.textContent =
+        'Please enter between 1 and 20 travelers.';
+      return;
+    }
+
+    // Clears previous messages and disables the submit button
+    // to help prevent duplicate submissions during processing.
+    bookingMessage.textContent = '';
+    bookingButton.disabled = true;
+
+    try {
+
+      // Sends the selected trip and traveler count to the reservation API.
+      // Includes the customer's JWT for authentication.
+      // The API independently calculates the actual reservation cost.
+      const response = await fetch('/api/reservations', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' +
+            sessionStorage.getItem('customerToken')
+        },
+        body: JSON.stringify({
+          tripCode: tripCode,
+          travelers: travelers
+        })
+      });
+
+      // Removes an invalid or expired authentication token and redirects
+      // the customer to sign in again. Checked before parsing the body
+      // because the authentication middleware returns a plain-text 401.
+      if (response.status === 401) {
+        sessionStorage.removeItem('customerToken');
+
+        window.location.assign(
+          '/customer/login?redirect=' +
+          encodeURIComponent(window.location.pathname)
+        );
+        return;
+      }
+
+      // Parses the JSON response returned by the reservation controller.
+      const data = await response.json();
+
+      // Displays the API error message when the reservation
+      // cannot be completed.
+      if (!response.ok) {
+        bookingMessage.textContent =
+          data.message || 'Unable to complete your reservation.';
+        return;
+      }
+
+      // Navigates to the customer's reservation page after
+      // the API successfully creates the reservation.
+      window.location.assign('/reservations');
+
+    } catch (error) {
+
+      // Displays a general error when the reservation request
+      // or response processing cannot be completed.
+      bookingMessage.textContent =
+        'Unable to connect to the reservation service.';
+
+    } finally {
+
+      // Re-enables the submit button after the request finishes.
+      bookingButton.disabled = false;
+    }
+  });
+
+</script>

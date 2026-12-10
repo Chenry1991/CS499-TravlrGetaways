@@ -1,0 +1,234 @@
+<!--
+  Displays the reservation reporting dashboard, including booking
+  date filters, summary statistics, and reports grouped by trip
+  and month. Provides loading, error, and empty-result states.-->
+
+<div class="reports-container">
+
+  <!-- Dashboard heading and refresh button.
+       Refreshes reports using the currently applied date filters. -->
+  <div class="reports-header">
+    <div>
+      <h1>Reservation Reports</h1>
+      <p>Reporting statistics for confirmed reservations.</p>
+    </div>
+
+    <button type="button"
+            class="refresh-button"
+            (click)="loadReports()"
+            [disabled]="loading">
+      Refresh Reports
+    </button>
+  </div>
+
+  <!-- Allows administrators to filter reports by booking date.
+       Disables filter controls while reports are loading to
+       prevent overlapping requests and filter changes. -->
+  <section class="filter-section">
+
+    <h2>Filter by Booking Date</h2>
+
+    <p>Select an optional start date, end date, or date range. All dates are based on UTC.</p>
+
+    <div class="filter-controls">
+
+      <!-- Associates each date input with a label for accessibility.
+           Uses two-way binding to store the selected dates. -->
+      <div class="filter-field">
+        <label for="startDate">Start Date</label>
+        <input type="date"
+               id="startDate"
+               name="startDate"
+               [(ngModel)]="startDate"
+               [disabled]="loading">
+      </div>
+
+      <div class="filter-field">
+        <label for="endDate">End Date</label>
+        <input type="date"
+               id="endDate"
+               name="endDate"
+               [(ngModel)]="endDate"
+               [disabled]="loading">
+      </div>
+
+      <!-- Applies the selected dates or resets the reporting period
+           to include all confirmed reservations. -->
+      <div class="filter-actions">
+
+        <button type="button"
+                class="apply-button"
+                (click)="applyFilters()"
+                [disabled]="loading">
+          Apply Filters
+        </button>
+
+        <button type="button"
+                class="reset-button"
+                (click)="resetFilters()"
+                [disabled]="loading">
+          Reset Filters
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- Displays client-side date validation errors.
+         The alert role allows assistive technologies to announce errors. -->
+    <div *ngIf="filterError"
+         class="error-message"
+         role="alert">
+      {{ filterError }}
+    </div>
+
+  </section>
+
+  <!-- Displays a loading message while reports are being retrieved.
+       The status role supports announcements by assistive technologies. -->
+  <div *ngIf="loading" class="loading-message" role="status">
+    Loading reporting data...
+  </div>
+
+  <!-- Displays API request errors separately from date validation errors. -->
+  <div *ngIf="errorMessage" class="error-message" role="alert">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Displays report data only after successful retrieval.
+       Hides previous report results during loading or API errors. -->
+  <div *ngIf="!loading && !errorMessage">
+
+    <!-- Displays the applied reporting period rather than the dates
+         currently selected in the inputs, ensuring the displayed
+         period corresponds to the retrieved report data.
+         Supports unfiltered, bounded, and open-ended date ranges. -->
+    <div class="reporting-period">
+
+      <strong>Reporting Period:</strong>
+
+      <span *ngIf="!appliedStartDate && !appliedEndDate">
+        All Dates
+      </span>
+
+      <span *ngIf="appliedStartDate && appliedEndDate">
+        {{ appliedStartDate }} through {{ appliedEndDate }}
+      </span>
+
+      <span *ngIf="appliedStartDate && !appliedEndDate">
+        {{ appliedStartDate }} and later
+      </span>
+
+      <span *ngIf="!appliedStartDate && appliedEndDate">
+        Through {{ appliedEndDate }}
+      </span>
+
+    </div>
+
+    <!-- Displays overall reservation statistics.
+         Angular number and currency pipes format counts and USD
+         revenue consistently without modifying the underlying data. -->
+    <div class="summary-cards">
+
+      <div class="summary-card">
+        <h2>Total Reservations</h2>
+        <p>{{ summary.totalReservations | number }}</p>
+      </div>
+
+      <div class="summary-card">
+        <h2>Total Travelers</h2>
+        <p>{{ summary.totalTravelers | number }}</p>
+      </div>
+
+      <div class="summary-card">
+        <h2>Total Revenue</h2>
+        <p>{{ summary.totalRevenue | currency:'USD' }}</p>
+      </div>
+
+    </div>
+
+    <!-- Displays aggregated reservation statistics grouped by trip. -->
+    <section class="report-section">
+
+      <h2>Bookings by Trip</h2>
+
+      <!-- Provides feedback when no reservations match the
+           applied reporting period instead of displaying an empty table. -->
+      <p *ngIf="tripReports.length === 0">
+        No confirmed reservations were found for the reporting period.
+      </p>
+
+      <!-- Displays the table only when trip reporting data is available.
+           The table container supports horizontal scrolling on smaller
+           screens, and column scopes improve table accessibility. -->
+      <div class="table-container" *ngIf="tripReports.length > 0">
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th scope="col">Trip Code</th>
+              <th scope="col">Trip Name</th>
+              <th scope="col">Reservations</th>
+              <th scope="col">Travelers</th>
+              <th scope="col">Revenue</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <!-- Creates a row for each aggregated trip report.
+                 Displays N/A if the associated trip code is unavailable. -->
+            <tr *ngFor="let trip of tripReports">
+              <td>{{ trip.tripCode || 'N/A' }}</td>
+              <td>{{ trip.tripName }}</td>
+              <td>{{ trip.totalReservations | number }}</td>
+              <td>{{ trip.totalTravelers | number }}</td>
+              <td>{{ trip.totalRevenue | currency:'USD' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </section>
+
+    <!-- Displays aggregated reservation statistics grouped by month
+         and year to support analysis of booking and revenue trends. -->
+    <section class="report-section">
+
+      <h2>Bookings by Month and Year</h2>
+
+      <!-- Provides feedback when no monthly reporting data is available. -->
+      <p *ngIf="monthlyReports.length === 0">
+        No monthly reservation data was found for the reporting period.
+      </p>
+
+      <!-- Displays the monthly reporting table only when data is available. -->
+      <div class="table-container" *ngIf="monthlyReports.length > 0">
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th scope="col">Year</th>
+              <th scope="col">Month</th>
+              <th scope="col">Reservations</th>
+              <th scope="col">Travelers</th>
+              <th scope="col">Revenue</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <!-- Creates a row for each monthly report and converts
+                 MongoDB's numeric month value into a readable name. -->
+            <tr *ngFor="let report of monthlyReports">
+              <td>{{ report.year }}</td>
+              <td>{{ getMonthName(report.month) }}</td>
+              <td>{{ report.totalReservations | number }}</td>
+              <td>{{ report.totalTravelers | number }}</td>
+              <td>{{ report.totalRevenue | currency:'USD' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </section>
+
+  </div>
+
+</div>

@@ -1,0 +1,71 @@
+{{! Displays the Travlr Getaways homepage, featured destinations, and navigation to available travel packages. }}
+
+{{! Introduces the website and provides navigation to the travel listing page. }}
+<section class="home-hero">
+    <div class="home-hero-content">
+        <span class="home-eyebrow">WELCOME TO TRAVLR GETAWAYS</span>
+        <h1>Your Next Adventure Starts Here</h1>
+        <p>
+            Discover beautiful destinations, unforgettable experiences,
+            and vacation packages designed for your next getaway.
+        </p>
+        <a href="/travel" class="home-button">Explore Travel Packages</a>
+    </div>
+</section>
+
+{{! Provides an introduction to the travel experiences offered by Travlr Getaways. }}
+<section class="home-intro">
+    <h2>Discover Your Perfect Getaway</h2>
+    <p>
+        Whether you're dreaming of vibrant cities, peaceful mountain
+        retreats, historic landmarks, or relaxing coastal escapes,
+        Travlr Getaways can help you find the perfect trip.
+    </p>
+</section>
+
+{{! Displays featured travel destinations. }}
+<section class="home-destinations">
+    <div class="home-section-heading">
+        <h2>Explore Our Destinations</h2>
+        <p>Find inspiration for your next adventure.</p>
+    </div>
+
+    {{! Each destination card includes a location query parameter to filter the travel listing. }}
+    <div class="home-destination-grid">
+
+        <article class="home-destination-card">
+            <img src="/images/sydney-harbour.jpg" alt="Sydney Harbour in Australia">
+            <div class="home-card-content">
+                <h3>Australian Adventures</h3>
+                <p>Discover vibrant cities, iconic landmarks, and breathtaking coastal scenery.</p>
+                <a href="/travel?location=Australia">View Packages &rarr;</a>
+            </div>
+        </article>
+
+        <article class="home-destination-card">
+            <img src="/images/korea-palace.jpg" alt="Traditional South Korean palace surrounded by autumn foliage">
+            <div class="home-card-content">
+                <h3>Discover South Korea</h3>
+                <p>Experience historic palaces, beautiful seasonal landscapes, and authentic Korean culture.</p>
+                <a href="/travel?location=South%20Korea">View Packages &rarr;</a>
+            </div>
+        </article>
+
+        <article class="home-destination-card">
+            <img src="/images/japan-castle.jpg" alt="Japanese castle surrounded by cherry blossoms">
+            <div class="home-card-content">
+                <h3>Journey Through Japan</h3>
+                <p>Explore historic landmarks, vibrant cities, and unforgettable natural landscapes.</p>
+                <a href="/travel?location=Japan">View Packages &rarr;</a>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+{{! Encourages customers to browse all available travel packages. }}
+<section class="home-cta">
+    <h2>Ready to Plan Your Next Vacation?</h2>
+    <p>Explore our available travel packages and find your next adventure.</p>
+    <a href="/travel" class="home-button">Browse Travel Packages</a>
+</section>

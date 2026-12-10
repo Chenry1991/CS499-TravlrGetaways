@@ -1,0 +1,154 @@
+{{! Displays the customer registration page and handles account creation through the authentication API. }}
+
+<section class="trip-details-page customer-register-page">
+
+    <div class="trip-details-header">
+        <h1>Create an Account</h1>
+        <p>Join Travlr Getaways and start planning your next adventure.</p>
+    </div>
+
+    <div class="trip-details-container customer-register-container">
+
+        <div class="trip-details-information customer-register-information">
+
+            <h2>Customer Registration</h2>
+
+            {{! Collects the information required to create a customer account. }}
+            <form id="customer-register-form">
+
+                <p class="customer-register-field">
+                    <label for="name">Full Name</label>
+                    <input type="text"
+                           id="name"
+                           name="name"
+                           required
+                           autocomplete="name">
+                </p>
+
+                <p class="customer-register-field">
+                    <label for="email">Email Address</label>
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           required
+                           autocomplete="email">
+                </p>
+
+                {{! Enforces a minimum password length of eight characters in the browser. }}
+                <p class="customer-register-field">
+                    <label for="password">Password</label>
+                    <input type="password"
+                           id="password"
+                           name="password"
+                           required
+                           minlength="8"
+                           autocomplete="new-password">
+                </p>
+
+                <p class="customer-register-field">
+                    <label for="confirm-password">Confirm Password</label>
+                    <input type="password"
+                           id="confirm-password"
+                           name="confirmPassword"
+                           required
+                           minlength="8"
+                           autocomplete="new-password">
+                </p>
+
+                <button type="submit"
+                        class="home-button customer-register-button">
+                    Create Account
+                </button>
+
+            </form>
+
+            {{! Displays registration and validation errors in an accessible alert region. }}
+            <p id="registration-message" role="alert"></p>
+
+            {{! Provides navigation to the login page for existing customers. }}
+            <p class="customer-register-link">
+                Already have an account?
+                <a href="/customer/login">Sign In</a>
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+
+      // Handles customer registration through the existing authentication API.
+      document.getElementById('customer-register-form')
+        .addEventListener('submit', async function(event) {
+
+          // Prevents the default form submission so registration
+          // can be handled asynchronously through the API.
+          event.preventDefault();
+
+          // Clears any previous registration feedback.
+          const message = document.getElementById('registration-message');
+          message.textContent = '';
+
+          // Retrieves the entered registration information.
+          // Removes surrounding whitespace from the name and email
+          // while preserving the passwords exactly as entered.
+          const name = document.getElementById('name').value.trim();
+          const email = document.getElementById('email').value.trim();
+          const password = document.getElementById('password').value;
+          const confirmPassword =
+            document.getElementById('confirm-password').value;
+
+          // Checks that both password fields match before submitting
+          // the registration request.
+          if (password !== confirmPassword) {
+            message.textContent = 'Passwords do not match.';
+            return;
+          }
+
+          try {
+
+            // Sends the new customer information to the registration API.
+            // The confirmation password is used only for client-side validation.
+            // The customer's role is assigned by the backend.
+            const response = await fetch('/api/register', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({ name, email, password })
+            });
+
+            // Parses the registration response returned by the API.
+            const data = await response.json();
+
+            // Displays the API error message if registration fails.
+            if (!response.ok) {
+              message.textContent =
+                data.message || 'Unable to create your account.';
+              return;
+            }
+
+            // Stores the returned JWT in session storage and navigates
+            // to the reservations page, allowing the customer to use
+            // authenticated features without signing in separately.
+            if (data.token) {
+              sessionStorage.setItem('customerToken', data.token);
+              window.location.assign('/reservations');
+              return;
+            }
+
+            // Redirects to the login page if registration succeeds
+            // without returning an authentication token.
+            window.location.assign('/customer/login');
+
+          } catch (error) {
+
+            // Displays a general error when the registration request
+            // or response processing cannot be completed.
+            message.textContent =
+              'Unable to connect to the registration service.';
+          }
+        });
+</script>

@@ -1,0 +1,49 @@
+<!-- Main navigation bar for the Angular application. -->
+<nav class="navbar navbar-expand navbar-light bg-light">
+
+  <!-- Application logo links to the customer-facing website. -->
+  <a class="navbar-brand" href="http://localhost:3000/">
+    <img src="/assets/images/logo.png" alt="Travlr Getaways">
+  </a>
+
+  <!-- Navigation toggle for the collapsible menu. -->
+  <button class="navbar-toggler" type="button"
+          data-toggle="collapse"
+          data-target="#navbarNavAltMarkup"
+          aria-controls="navbarNavAltMarkup"
+          aria-expanded="false"
+          aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <!-- Displays navigation links based on authentication status and role. -->
+  <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+    <div class="navbar-nav">
+
+      <!-- Allows authenticated users to access the trip listing. -->
+      <a class="nav-link active" routerLink="" *ngIf="isLoggedIn()">Trips</a>
+
+      <!-- Displays administrative links only to administrators.
+           Route guards restrict navigation, and the backend API
+           independently enforces access permissions. -->
+      <a class="nav-link" routerLink="/add-trip" *ngIf="isAdmin()">
+        Add New Trip
+      </a>
+
+      <a class="nav-link" routerLink="/reports" *ngIf="isAdmin()">
+        Reports
+      </a>
+    </div>
+  </div>
+
+  <!-- Displays login or logout options based on authentication status. -->
+  <div class="navbar-end">
+    <a class="nav-item" routerLink="/login" *ngIf="!isLoggedIn()">
+      <span class="has-icon-left">Log In</span>
+    </a>
+
+    <a class="nav-item active" (click)="onLogout()" *ngIf="isLoggedIn()">
+      <span class="has-icon-left">Log Out</span>
+    </a>
+  </div>
+</nav>

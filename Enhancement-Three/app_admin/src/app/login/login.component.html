@@ -1,0 +1,63 @@
+<!-- Displays the administrator login page. -->
+<section class="admin-login-page">
+
+  <div class="admin-login-card">
+
+    <!-- Displays the login heading and purpose of the admin portal. -->
+    <div class="admin-login-header">
+      <h2>Login</h2>
+      <p>Sign in to manage Travlr Getaways travel packages.</p>
+    </div>
+
+    <!-- Submits the user's credentials to the login component. -->
+    <form (ngSubmit)="onLoginSubmit()">
+
+      <!-- Displays validation, authentication, and administrator
+           access errors when a login attempt is unsuccessful. -->
+      <div role="alert"
+           *ngIf="formError"
+           class="alert alert-danger">
+        {{ formError }}
+      </div>
+
+      <!-- Collects the email address used to identify the account.
+           Uses the username autocomplete value because the email
+           address serves as the login identifier. -->
+      <div class="admin-login-field">
+        <label for="email">Email</label>
+        <input type="email"
+               id="email"
+               name="email"
+               class="form-control"
+               placeholder="Enter Email"
+               [(ngModel)]="credentials.email"
+               required
+               autocomplete="username">
+      </div>
+
+      <!-- Collects the user's password. -->
+      <div class="admin-login-field">
+        <label for="password">Password</label>
+        <input type="password"
+               id="password"
+               name="password"
+               class="form-control"
+               placeholder="Enter Password"
+               [(ngModel)]="password"
+               required
+               autocomplete="current-password">
+      </div>
+
+      <!-- Disables the submit button while authentication is
+           processing to prevent duplicate login requests. -->
+      <button type="submit"
+              class="admin-login-button"
+              [disabled]="submitting">
+        Sign In
+      </button>
+
+    </form>
+
+  </div>
+
+</section>

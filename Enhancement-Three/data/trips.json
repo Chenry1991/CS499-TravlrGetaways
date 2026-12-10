@@ -1,0 +1,122 @@
+[
+  {
+    "code": "SYDN270116",
+    "name": "Sydney After Dark",
+    "length": "5 nights / 6 days",
+    "start": "2027-01-16T08:00:00Z",
+    "resort": "Sydney City Lights, Australia, 4 stars",
+    "perPerson": "1899.00",
+    "image": "sydney-night.jpg",
+    "description": "<p>Experience Sydney as the city comes alive after sunset. Explore illuminated streets, waterfront restaurants, rooftop lounges, and vibrant entertainment districts.</p><p>Enjoy evening harbour cruises, local cuisine, and breathtaking views of the city skyline.</p>"
+  },
+  {
+    "code": "SYDH270220",
+    "name": "Harbour & Horizons",
+    "length": "7 nights / 8 days",
+    "start": "2027-02-20T08:00:00Z",
+    "resort": "Harbourview Retreat, Australia, 5 stars",
+    "perPerson": "2499.00",
+    "image": "sydney-harbour.jpg",
+    "description": "<p>Discover the beauty of Sydney Harbour, visit the iconic Sydney Opera House, and explore Australia's stunning coastal scenery.</p><p>Spend your vacation enjoying waterfront dining, scenic ferry rides, beautiful beaches, and unforgettable sunsets.</p>"
+  },
+  {
+    "code": "KORS270410",
+    "name": "Seoul Searching: Spring Escape",
+    "length": "6 nights / 7 days",
+    "start": "2027-04-10T08:00:00Z",
+    "resort": "Blossom Retreat, South Korea, 4 stars",
+    "perPerson": "1799.00",
+    "image": "korea-spring.jpg",
+    "description": "<p>Discover the beauty of spring in South Korea as cherry blossoms transform the landscape into shades of pink and white.</p><p>Explore peaceful gardens, scenic lakes, traditional markets, and charming cafes while experiencing Korean culture and cuisine.</p>"
+  },
+  {
+    "code": "KORC270612",
+    "name": "Korean Coastal Escape",
+    "length": "4 nights / 5 days",
+    "start": "2027-06-12T08:00:00Z",
+    "resort": "Ocean Breeze Retreat, South Korea, 3 stars",
+    "perPerson": "1299.00",
+    "image": "korea-coast.jpg",
+    "description": "<p>Escape to South Korea's beautiful coastline, where rocky shores, charming lighthouses, and peaceful seaside communities await.</p><p>Enjoy fresh seafood, coastal walks, ocean views, and relaxing afternoons away from the busy city streets.</p>"
+  },
+  {
+    "code": "KORA271023",
+    "name": "Autumn in Korea",
+    "length": "5 nights / 6 days",
+    "start": "2027-10-23T08:00:00Z",
+    "resort": "Golden Maple Lodge, South Korea, 4 stars",
+    "perPerson": "1499.00",
+    "image": "korea-autumn.jpg",
+    "description": "<p>Experience South Korea during one of its most colorful seasons. Wander through forests filled with golden leaves, peaceful streams, and scenic mountain trails.</p><p>Enjoy traditional Korean meals, visit historic sites, and take in the natural beauty of the autumn landscape.</p>"
+  },
+  {
+    "code": "KORW270123",
+    "name": "Snowflakes & Hanoks",
+    "length": "6 nights / 7 days",
+    "start": "2027-01-23T08:00:00Z",
+    "resort": "Snowy Hanok Village, South Korea, 4 stars",
+    "perPerson": "1899.00",
+    "image": "korea-winter.jpg",
+    "description": "<p>Discover the magic of winter in South Korea while experiencing traditional Korean architecture surrounded by snow-covered mountains.</p><p>Enjoy cozy accommodations, warm Korean comfort food, winter scenery, and peaceful walks through traditional villages.</p>"
+  },
+  {
+    "code": "KORR271030",
+    "name": "Royal Seoul Retreat",
+    "length": "7 nights / 8 days",
+    "start": "2027-10-30T08:00:00Z",
+    "resort": "Royal Garden Suites, South Korea, 5 stars",
+    "perPerson": "2199.00",
+    "image": "korea-palace.jpg",
+    "description": "<p>Step into Korea's royal history as you explore magnificent palaces, traditional gardens, and beautifully preserved architecture.</p><p>Experience Seoul's blend of history and modern culture through palace tours, traditional tea houses, shopping districts, and authentic Korean cuisine.</p>"
+  },
+  {
+    "code": "JPNS270403",
+    "name": "Sakura & Samurai",
+    "length": "7 nights / 8 days",
+    "start": "2027-04-03T08:00:00Z",
+    "resort": "Sakura Castle Retreat, Japan, 4 stars",
+    "perPerson": "2499.00",
+    "image": "japan-castle.jpg",
+    "description": "<p>Travel through Japan's fascinating history while exploring historic castles surrounded by beautiful cherry blossoms.</p><p>Discover samurai heritage, traditional Japanese gardens, seasonal cuisine, and picturesque streets during Japan's famous sakura season.</p>"
+  },
+  {
+    "code": "JPNO270515",
+    "name": "Osaka After Hours",
+    "length": "5 nights / 6 days",
+    "start": "2027-05-15T08:00:00Z",
+    "resort": "Dotonbori City Suites, Japan, 4 stars",
+    "perPerson": "1699.00",
+    "image": "osaka-night.jpg",
+    "description": "<p>Bring your appetite and discover the energetic streets of Osaka. Explore colorful entertainment districts, bustling shopping streets, and famous waterfront attractions.</p><p>Sample takoyaki, okonomiyaki, ramen, and other local favorites while experiencing the excitement of Osaka after dark.</p>"
+  },
+  {
+    "code": "JPNI270717",
+    "name": "Okinawa Island Escape",
+    "length": "6 nights / 7 days",
+    "start": "2027-07-17T08:00:00Z",
+    "resort": "Island Sunset Resort, Japan, 5 stars",
+    "perPerson": "2099.00",
+    "image": "okinawa-sunset.jpg",
+    "description": "<p>Discover a different side of Japan with a tropical escape featuring beautiful beaches, crystal-clear waters, and lush island landscapes.</p><p>Enjoy snorkeling, island exploration, local Okinawan cuisine, and relaxing evenings watching the sunset over the ocean.</p>"
+  },
+  {
+    "code": "JPNF270911",
+    "name": "Above the Clouds",
+    "length": "8 nights / 9 days",
+    "start": "2027-09-11T08:00:00Z",
+    "resort": "Fuji Mountain Lodge, Japan, 5 stars",
+    "perPerson": "2799.00",
+    "image": "mount-fuji.jpg",
+    "description": "<p>Experience the breathtaking beauty of Mount Fuji and the surrounding Japanese countryside. Discover scenic lakes, mountain viewpoints, and peaceful nature trails.</p><p>Relax in traditional hot springs, enjoy Japanese hospitality, and experience spectacular views of one of Japan's most iconic natural landmarks.</p>"
+  },
+  {
+    "code": "JPNM271113",
+    "name": "Matcha & Memories",
+    "length": "7 nights / 8 days",
+    "start": "2027-11-13T08:00:00Z",
+    "resort": "Matcha Garden Ryokan, Japan, 4 stars",
+    "perPerson": "2299.00",
+    "image": "japan-umbrellas.jpg",
+    "description": "<p>Immerse yourself in Japanese culture through traditional tea ceremonies, colorful handcrafted umbrellas, historic streets, and beautiful gardens.</p><p>Discover local artisans, sample delicious matcha desserts, explore traditional markets, and enjoy the charm of Japanese hospitality.</p>"
+  }
+]

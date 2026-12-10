@@ -1,0 +1,71 @@
+{{!-- Trip Details Page --}}
+
+<section class="trip-details-page">
+
+  <div class="trip-details-header">
+    <h1>{{trip.name}}</h1>
+    <p>Discover your next adventure.</p>
+  </div>
+
+  <div class="trip-details-container">
+
+    {{!-- Displays the trip image. --}}
+    <div class="trip-details-image-section">
+      <img
+        src="/images/{{trip.image}}"
+        alt="{{trip.name}}"
+        class="trip-details-image"
+      >
+    </div>
+
+    {{!-- Displays the trip information. --}}
+    <div class="trip-details-information">
+
+      <h2>About This Getaway</h2>
+
+      <p class="trip-details-resort">
+        <strong>Resort:</strong> {{trip.resort}}
+      </p>
+
+      <p class="trip-details-duration">
+        <strong>Duration:</strong> {{trip.length}}
+      </p>
+
+      <p class="trip-details-date">
+        <strong>Departure Date:</strong> {{formatDate trip.start}}
+      </p>
+
+      <p class="trip-details-code">
+        <strong>Trip Code:</strong> {{trip.code}}
+      </p>
+
+      <div class="trip-details-description">
+        {{{trip.description}}}
+      </div>
+
+      <div class="trip-details-price-section">
+        <p class="trip-details-price">
+          {{formatCurrency trip.perPerson}}
+        </p>
+        <p class="trip-details-price-label">
+          Per Person
+        </p>
+      </div>
+
+      {{!-- Opens the booking page. --}}
+      <a
+        href="/travel/{{trip.code}}/book"
+        class="home-button trip-book-button"
+      >
+        Book This Trip
+      </a>
+
+      <a href="/travel/" class="trip-details-back-link">
+        &larr; Back to Travel Packages
+      </a>
+
+    </div>
+
+  </div>
+
+</section>

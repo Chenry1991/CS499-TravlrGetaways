@@ -1,0 +1,46 @@
+{{! Defines the shared layout for the customer-facing Travlr Getaways website. }}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    {{! Uses the page title supplied when the template is rendered. }}
+    <title>{{title}} | Travlr Getaways</title>
+
+    {{! Loads the shared stylesheet for the customer-facing website. }}
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    {{! Provides consistent branding and navigation across customer-facing pages. }}
+    <header class="site-header">
+        <nav class="navbar">
+            <a href="/" class="brand">
+                <img src="/images/logo.png" alt="Travlr Getaways">
+            </a>
+
+            {{! Provides navigation to customer pages and the separate Angular admin application. }}
+            <div class="nav-links">
+                <a href="/travel">Travel</a>
+                <a href="/news">News</a>
+                <a href="/reservations">Reservations</a>
+                <a href="http://localhost:4200/login">Admin</a>
+                <a href="/customer/login">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    {{! Inserts the rendered page content into the shared layout without escaping its HTML. }}
+    <main>
+        {{{body}}}
+    </main>
+
+    {{! Displays the shared website footer. }}
+    <footer class="site-footer">
+        <p>&copy; 2026 Travlr Getaways. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

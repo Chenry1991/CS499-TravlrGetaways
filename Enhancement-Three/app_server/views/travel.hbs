@@ -1,0 +1,102 @@
+{{! Displays available travel packages and provides destination and price filtering. }}
+
+<section class="travel-page">
+
+    <div class="travel-page-header">
+        <h1>Explore Our Travel Packages</h1>
+        <p>
+            Find your next getaway and discover the adventures
+            waiting for you.
+        </p>
+    </div>
+
+    <div class="travel-page-content">
+
+        {{! Submits optional destination and price filters as GET query parameters to the Travel controller. }}
+        <form action="/travel/" method="GET" class="travel-search-form">
+
+            {{! Preserves the submitted location filter when the page is rendered again. }}
+            <div class="travel-search-field">
+                <label for="location">Destination or Resort</label>
+                <input type="text"
+                       id="location"
+                       name="location"
+                       placeholder="e.g., Tokyo or Emerald Bay"
+                       value="{{location}}">
+            </div>
+
+            {{! Accepts a nonnegative maximum price and preserves the submitted price filter. }}
+            <div class="travel-search-field">
+                <label for="maxPrice">Maximum Price Per Person ($)</label>
+                <input type="number"
+                       id="maxPrice"
+                       name="maxPrice"
+                       min="0"
+                       step="0.01"
+                       placeholder="e.g., 2000"
+                       value="{{maxPrice}}">
+            </div>
+
+            <button type="submit" class="home-button">
+                Search Packages
+            </button>
+
+            {{! Reloads the travel page without query parameters to clear the applied filters. }}
+            <a href="/travel/" class="travel-clear-button">
+                Clear Filters
+            </a>
+
+        </form>
+
+        {{! Conditionally displays feedback returned by the Travel controller. }}
+        {{#if message}}
+        <p class="travel-message">{{message}}</p>
+        {{/if}}
+
+        {{! Dynamically generates a travel package card for each trip returned by the controller. }}
+        <div class="travel-package-grid">
+            {{#each trips}}
+            <article class="travel-package-card">
+
+                <img src="/images/{{this.image}}"
+                     alt="{{this.name}}"
+                     class="travel-package-image">
+
+                <div class="travel-package-details">
+                    <h2>{{this.name}}</h2>
+
+                    <p class="travel-package-resort">
+                        <strong>Resort:</strong> {{this.resort}}
+                    </p>
+
+                    <p class="travel-package-length">
+                        <strong>Duration:</strong> {{this.length}}
+                    </p>
+
+                    {{! Uses the registered Handlebars helper to format the departure date. }}
+                    <p class="travel-package-date">
+                        <strong>Start Date:</strong> {{formatDate this.start}}
+                    </p>
+
+                    {{! Renders the stored trip description without escaping its HTML formatting. }}
+                    <div class="travel-package-description">
+                        {{{this.description}}}
+                    </div>
+
+                    {{! Uses the registered Handlebars helper to display the price in US currency. }}
+                    <p class="travel-package-price">
+                        {{formatCurrency this.perPerson}} per person
+                    </p>
+
+                    {{! Uses the trip code to navigate to the corresponding trip details page. }}
+                    <a href="/travel/{{this.code}}" class="home-button">
+                        View Trip Details
+                    </a>
+                </div>
+            </article>
+            {{/each}}
+        </div>
+
+    </div>
+
+</section>

@@ -1,0 +1,20 @@
+<div class="card mb-3">
+  <img
+    class="card-img-top"
+    [src]="'/assets/images/' + trip.image"
+    [alt]="trip.name"
+  >
+
+  <div class="card-body">
+    <h4 class="card-title">{{ trip.name }}</h4>
+    <p class="card-text">{{ trip.length }}</p>
+    <p class="card-text">{{ trip.resort }}</p>
+    <p class="card-text">Price per person: {{ trip.perPerson | currency:'USD':'symbol':'1.2-2' }}</p>
+    <p class="card-text">Start date: {{ trip.start | date:'MM/dd/yyyy':'UTC' }}</p>
+
+    <a *ngIf="isLoggedIn()" [routerLink]="['/edit-trip', trip.code]" class="btn btn-primary">
+      Edit Trip
+    </a>
+  </div>
+</div>
+

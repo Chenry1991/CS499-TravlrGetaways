@@ -1,0 +1,73 @@
+{{! Displays detailed information about a selected travel package and provides access to the booking page. }}
+
+<section class="trip-details-page">
+
+    {{! Displays the name of the selected trip returned by the Travel controller. }}
+    <div class="trip-details-header">
+        <h1>{{trip.name}}</h1>
+        <p>Discover your next adventure.</p>
+    </div>
+
+    <div class="trip-details-container">
+
+        {{! Displays the image associated with the selected trip using its stored filename. }}
+        <div class="trip-details-image-section">
+            <img src="/images/{{trip.image}}"
+                 alt="{{trip.name}}"
+                 class="trip-details-image">
+        </div>
+
+        {{! Displays the selected trip's information retrieved through the API. }}
+        <div class="trip-details-information">
+
+            <h2>About This Getaway</h2>
+
+            <p class="trip-details-resort">
+                <strong>Resort:</strong> {{trip.resort}}
+            </p>
+
+            <p class="trip-details-duration">
+                <strong>Duration:</strong> {{trip.length}}
+            </p>
+
+            {{! Uses the registered Handlebars helper to format the departure date. }}
+            <p class="trip-details-date">
+                <strong>Departure Date:</strong> {{formatDate trip.start}}
+            </p>
+
+            <p class="trip-details-code">
+                <strong>Trip Code:</strong> {{trip.code}}
+            </p>
+
+            {{! Renders the stored trip description without escaping its HTML formatting. }}
+            <div class="trip-details-description">
+                {{{trip.description}}}
+            </div>
+
+            {{! Uses the registered Handlebars helper to display the per-person price in US currency. }}
+            <div class="trip-details-price-section">
+                <p class="trip-details-price">
+                    {{formatCurrency trip.perPerson}}
+                </p>
+
+                <p class="trip-details-price-label">
+                    Per Person
+                </p>
+            </div>
+
+            {{! Uses the trip code to open the booking page for the selected travel package. }}
+            <a href="/travel/{{trip.code}}/book"
+               class="home-button trip-book-button">
+                Book This Trip
+            </a>
+
+            {{! Allows customers to return to the travel package listing. }}
+            <a href="/travel/" class="trip-details-back-link">
+                &larr; Back to Travel Packages
+            </a>
+
+        </div>
+
+    </div>
+
+</section>

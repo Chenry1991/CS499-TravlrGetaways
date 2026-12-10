@@ -1,0 +1,102 @@
+/* Styles the administrator trip cards, images, text,
+   action buttons, and responsive layout. */
+
+/* Allows the component to occupy the full height
+   of its parent container. */
+:host {
+  display: block;
+  height: 100%;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Maintains consistent card height and appearance.
+   Hides overflowing content to preserve rounded corners. */
+.card {
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid #e1e7ec;
+  border-radius: 10px;
+  background-color: #ffffff;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+  /* Provides a subtle elevation effect when hovering over a card. */
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 25px rgba(0, 0, 0, 0.11);
+  }
+
+/* Maintains consistent image dimensions across trip cards.
+   Uses object-fit to preserve image proportions while
+   cropping excess content to fill the available space.
+   Uses !important to enforce the specified image height. */
+.card-img-top {
+  display: block;
+  width: 100%;
+  height: 190px !important;
+  object-fit: cover;
+}
+
+/* Arranges trip information vertically using a flex layout. */
+.card-body {
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+}
+
+/* Trip heading and descriptive text. */
+.card-title {
+  margin-bottom: 12px;
+  color: #263747;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.card-text {
+  margin-bottom: 12px;
+  color: #526170;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Styles the Edit Trip button.
+   Uses automatic top margin to position the button toward
+   the bottom of the card when additional space is available. */
+.btn-primary {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 5px;
+  background-color: #008b91;
+  color: #ffffff;
+  font-size: 14px;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+  /* Provides visual feedback when the button is hovered or focused. */
+  .btn-primary:hover,
+  .btn-primary:focus {
+    background-color: #006e73;
+    color: #ffffff;
+  }
+
+  /* Provides a visible focus indicator for keyboard navigation. */
+  .btn-primary:focus-visible {
+    outline: 2px solid #263747;
+    outline-offset: 3px;
+  }
+
+/* Increases image height and reduces card padding
+   on smaller screens to accommodate the responsive layout. */
+@media (max-width: 767px) {
+  .card-img-top {
+    height: 220px !important;
+  }
+
+  .card-body {
+    padding: 18px;
+  }
+}

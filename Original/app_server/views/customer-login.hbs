@@ -1,0 +1,105 @@
+{{!-- Customer Login. --}}
+
+<section class="trip-details-page booking-page">
+
+  <div class="trip-details-header">
+    <h1>Customer Login</h1>
+    <p>Sign in to manage your travel reservations.</p>
+  </div>
+
+  <div class="booking-container customer-login-container">
+
+    <div class="booking-information">
+
+      <h2>Welcome Back</h2>
+
+      <form id="customer-login-form">
+
+        <div class="customer-login-field">
+          <label for="email">Email Address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            required
+            autocomplete="email"
+          >
+        </div>
+
+        <div class="customer-login-field">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            required
+            autocomplete="current-password"
+          >
+        </div>
+
+        <button type="submit" class="home-button customer-login-button">
+          Sign In
+        </button>
+
+      </form>
+
+      <p id="login-message" role="alert"></p>
+
+      <p class="customer-login-register">
+        Don't have an account?
+        <a href="/customer/register">Create an Account</a>
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<script>
+
+  // Handles customer login using the existing authentication API.
+  document.getElementById('customer-login-form').addEventListener('submit', async function (event) {
+    event.preventDefault();
+
+    const message = document.getElementById('login-message');
+    message.textContent = '';
+
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+
+    try {
+
+      // Sends the login credentials to the API.
+      const response = await fetch('/api/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ email, password })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok || !data.token) {
+        message.textContent = data.message || 'Unable to sign in.';
+        return;
+      }
+
+      // Stores the customer token.
+      sessionStorage.setItem('customerToken', data.token);
+
+      // Returns to the selected booking page or the reservations page.
+      const redirect = new URLSearchParams(window.location.search).get('redirect');
+
+      if (redirect && redirect.startsWith('/') && !redirect.startsWith('//')) {
+        window.location.assign(redirect);
+      } else {
+        window.location.assign('/reservations');
+      }
+
+    } catch (error) {
+      message.textContent = 'Unable to connect to the login service.';
+    }
+  });
+</script>
